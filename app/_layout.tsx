@@ -1,24 +1,53 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import {
+  Kanit_400Regular,
+  Kanit_700Bold,
+  useFonts,
+} from "@expo-google-fonts/kanit";
+import { SplashScreen, Stack } from "expo-router";
+import { useEffect } from "react";
+{
+  /*นำเข้าฟ้อนที่ต้องการใช้จากGoogle*/
+}
+{
+  /*ใช้สั่งทำบางอย่างเมื่อcomponentโหลดเสร็จ*/
+}
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
+  //โหลดGoogle font ที่ติดตั้งไว้
+  const [fontsLoaded] = useFonts({
+    Kanit_400Regular,
+    Kanit_700Bold,
+  });
 
+  useEffect(() => {
+    if (!fontsLoaded) {
+      SplashScreen.hideAsync();
+    }
+  }, [fontsLoaded]);
+
+  if (!fontsLoaded) {
+    return null;
+  }
+  //-------------------------------------------
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Stack
+      screenOptions={{
+        headerShown: false,
+      }}
+    >
+      <Stack.Screen name="index" />
+      <Stack.Screen
+        name="signin"
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="singnup"
+        options={{
+          headerShown: false,
+        }}
+      />
+    </Stack>
   );
 }
